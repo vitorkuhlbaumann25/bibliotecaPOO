@@ -13,7 +13,7 @@ export class LivrosService {
   create(titulo: string, autor: string, qtdPaginas: number) {
     //INSTALAR NOVO OBJETO LIVRO
     const novolivro = new Livro(0, titulo, autor, 0, qtdPaginas, true);
-    novolivro.id = this.livros.length ++;
+    novolivro.id = this.livros.length +1;
     novolivro.titulo = titulo;
     novolivro.autor = autor;
     novolivro.qtdPaginas = qtdPaginas;
@@ -34,6 +34,11 @@ export class LivrosService {
   }
 
   remove(id: number) {
-    return `This action removes a #${id} livro`;
+    const index = this.livros.findIndex(livro => livro.id === id);
+    if (index >=0){
+      this.livros.splice(index, 1);
+      return `livro #${id} removido com sucesso.`;
+    }
+    return `O livro #${id} não foi encontrado.`;
   }
 }
