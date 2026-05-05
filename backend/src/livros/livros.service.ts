@@ -22,7 +22,7 @@ export class LivrosService {
   }
 
   findAll() {
-    return `This action returns all livros`;
+    return this.livros;
   }
 
   findOne(id: number) {
