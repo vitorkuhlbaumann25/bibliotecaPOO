@@ -29,9 +29,16 @@ export class LivrosService {
     return `This action returns a #${id} livro`;
   }
 
-  update(id: number, updateLivroDto: UpdateLivroDto) {
-    return `This action updates a #${id} livro`;
+  update(id: number,dados:Partial<Livro>) {
+      const index = this.livros.findIndex(livro => livro.id === id);
+      if (index >=0){
+       this.livros[index]={...this.livros[index], ...dados}; 
+        return `o livro #${id} foi atualizado com sucesso.`;
+      }
+    return `o livro #${id} não foi atualizado.`;
+
   }
+  
 
   remove(id: number) {
     const index = this.livros.findIndex(livro => livro.id === id);
